@@ -1,4 +1,5 @@
-artifacts = "/app/out.json"
+schema_version = "1.1"
+artifacts = ["/app/report.json"]
 
 [task]
 name = "dynamo/log-report"
@@ -12,9 +13,9 @@ artifact_type = ["text_or_log_file", "generated_output_artifact"]
 expert_time_estimate_hours = 0.3
 model_tested = "GPT-5.4"
 agent_tested = "Terminus-2"
-difficulty_explanation = "Parse a small access log and emit summary stats."
-solution_explanation = "Read the log, count requests/unique IPs, find the top path."
-verification_explanation = "Check the report file."
+difficulty_explanation = "Parse a small access log and emit summary statistics."
+solution_explanation = "Read the log, count requests and unique IPs, and identify the most-requested path."
+verification_explanation = "Independently parse the input log and compare every required report field and type."
 
 [verifier]
 timeout_sec = 120.0
@@ -28,5 +29,5 @@ cpus = 1
 memory_mb = 2048
 storage_mb = 10240
 gpus = 0
-allow_internet = true
+allow_internet = false
 mcp_servers = []
